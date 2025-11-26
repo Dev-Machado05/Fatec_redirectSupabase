@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Abrindo App...</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h2>Redirecionando para o aplicativo...</h2>
+    <p>Aguarde um momento...</p>
+    
+    <script>
+        // Pega os parâmetros da URL do Supabase
+        const params = new URLSearchParams(window.location.search);
+        
+        // Constrói a URL do app com os mesmos parâmetros
+        const appUrl = 'fatecauth://reset-password?' + params.toString();
+        
+        // Tenta abrir o app
+        window.location.href = appUrl;
+        
+        // Mostra mensagem se não abrir
+        setTimeout(() => {
+            document.body.innerHTML = '<p>Se o app não abriu, abra manualmente o Fatec Auth.</p>';
+        }, 3000);
+    </script>
+</body>
+</html>
